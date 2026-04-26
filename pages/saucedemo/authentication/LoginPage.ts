@@ -15,20 +15,38 @@ export class LoginPage {
     this.usernameInput = page.locator('input[name="user-name"]');
     this.passwordInput = page.locator('input[name="password"]');
     this.loginButton = page.locator('input[type="submit"]');
-    this.appLogo = page.locator('div.app_logo');
+    this.homeAppLogo = page.locator('div[class="app_logo"]');
+	this.loginAppLogo = page.locator('div[class="login_logo"]');
   }
 
   async goto() {
     await this.page.goto('https://www.saucedemo.com/');
   }
-
-  async login(username: string, password: string) {
+  
+  //Enter username and password
+  async enterUsernameAndPass(username: string, password: string) {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    await this.loginButton.click();
   }
-
-  async assertLogoVisible() {
-    await expect(this.appLogo).toBeVisible();
+  
+  //Click login button
+  async clickLoginButton() {
+  	await this.loginButton.click();
   }
+  async assertProductsCatalogLogoVisible() {
+    await expect(this.homeAppLogo).toBeVisible();
+  }
+  
+  async assertLoginLogoVisible() {
+    await expect(this.loginAppLogo).toBeVisible();
+  }
+   //Login to application
+  async login(username: string, password: string) {
+	await this.page.goto('https://www.saucedemo.com/');
+	await this.usernameInput.fill(username);
+	await this.passwordInput.fill(password);
+	await this.loginButton.click();
+	await expect(this.homeAppLogo).toBeVisible();
+  }
+  
 }

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import saucedemo_loginpage from '../../../elements/saucedemo/Authentication/saucedemo_loginpage.json';
-import homeSel from '../../../elements/saucedemo/ItemCatalogue/saucedemo_homepage.json';
+//import homeSel from '../../../elements/saucedemo/ItemCatalogue/saucedemo_homepage.json';
 import { getFirstRow } from '../../../utils/saucedemo/excelReader';
 import { addToCartByProduct } from '../../../utils/saucedemo/itemActions';
 

@@ -10,7 +10,8 @@ test('Login scenario', async ({ page }) => {
   //Go to site
   await loginPage.goto();
   // Login using standard user
-  await loginPage.login(testData.username,testData.password);
+  await loginPage.enterUsernameAndPass(testData.username,testData.password);
+  await loginPage.clickLoginButton();
   // Wait for navigation or specific element that confirms login
   await loginPage.assertLogoVisible();
 });
