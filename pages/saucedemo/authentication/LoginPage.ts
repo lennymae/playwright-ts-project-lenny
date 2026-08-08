@@ -33,13 +33,10 @@ export class LoginPage {
   async clickLoginButton() {
   	await this.loginButton.click();
   }
-  async assertProductsCatalogLogoVisible() {
-    await expect(this.homeAppLogo).toBeVisible();
-  }
-  
   async assertLoginLogoVisible() {
     await expect(this.loginAppLogo).toBeVisible();
   }
+  
    //Login to application
   async login(username: string, password: string) {
 	await this.page.goto('https://www.saucedemo.com/');

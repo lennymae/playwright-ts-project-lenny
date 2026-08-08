@@ -1,5 +1,6 @@
 import { test, expect } from '../../../fixtures/fixtures.ts';
-import { LoginPage, ProductsCatalogPage } from '../../../pages/saucedemo';
+import { LoginPage } from '../../../pages/saucedemo/authentication/LoginPage';
+import { ProductsCatalogPage } from '../../../pages/saucedemo/products-catalog/ProductsCatalogPage';
 import { getFirstRow } from '../../../utils/saucedemo/excelReader';
 
 
