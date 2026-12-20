@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-	paths:
+    paths:
 	  - 'tests/saucedemo/**'
   pull_request:
     branches:
