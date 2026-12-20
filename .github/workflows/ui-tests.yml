@@ -3,14 +3,18 @@ name: UI Tests
 
 on:
   workflow_dispatch:
+
   push:
     branches:
       - main
     paths:
       - 'tests/saucedemo/**'
+
   pull_request:
     branches:
       - main
+    paths:
+      - 'tests/saucedemo/**'
 
 jobs:
   ui-tests:
@@ -18,23 +22,19 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: my-playwright-tests/package-lock.json
 
       - name: Install dependencies
-        working-directory: my-playwright-tests
         run: npm ci
 
       - name: Install Playwright browsers
-        working-directory: my-playwright-tests
         run: npx playwright install --with-deps chromium
 
       - name: Run UI tests
-        working-directory: my-playwright-tests
         run: npx playwright test
