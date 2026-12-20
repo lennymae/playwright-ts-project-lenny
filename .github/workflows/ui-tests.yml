@@ -7,7 +7,7 @@ on:
     branches:
       - main
     paths:
-	  - 'tests/saucedemo/**'
+      - 'tests/saucedemo/**'
   pull_request:
     branches:
       - main
